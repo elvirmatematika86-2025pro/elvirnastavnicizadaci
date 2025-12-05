@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Nastavnik | AI platforma</title>
+
+<style>
+body {
+    margin:0; padding:0;
+    font-family:Segoe UI, sans-serif;
+    background:#f5f7fa;
+}
+header {
+    background:#2d3436;
+    color:white;
+    padding:30px;
+    text-align:center;
+}
+h1 { margin:0; font-size:32px; }
+nav {
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:15px;
+}
+nav a {
+    color:white;
+    font-weight:bold;
+    text-decoration:none;
+    padding:8px 16px;
+    border-radius:6px;
+    background:#0984e3;
+}
+nav a:hover { background:#065fa8; }
+
+.section {
+    width:90%; max-width:900px;
+    margin:auto; margin-top:30px;
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.1);
+}
+.section h2 { color:#2d3436; }
+
+.button {
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 18px;
+    background:#6c5ce7;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+}
+.button:hover { background:#4834d4; }
+
+.topic-box {
+    background:#dfe6e9;
+    padding:15px;
+    border-radius:10px;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📘 E-Nastavnik: AI Platforma za Informatiku</h1>
+    <p>Pripreme • Ishodi • AI kvizovi • Prezentacije</p>
+
+    <nav>
+        <a href="pripreme.html">AI Pripreme</a>
+        <a href="tema2-generativna.html">GENERATIVNA AI </a>
+        <a href="quiz.html">AI Kvizovi</a>
+        <a href="#teme">AI Prezentacije</a>
+    </nav>
+</header>
+
+<div class="section">
+    <h2>🎓 Dobrodošli na centralnu nastavničku platformu</h2>
+    <p>
+        Ovdje možete generisati pripreme, kreirati kvizove, pratiti statistiku 
+        učenika i preuzeti gotove prezentacije o modernoj AI tehnologiji u 
+        nastavi informatike.
+    </p>
+</div>
+
+<div class="section" id="teme">
+    <h2>📚 AI Prezentacije — Nastavni materijal</h2>
+
+    <div class="topic-box">
+        <h3>🔹 TEMA 1 – Kurikulum i Ishodi (5. i 6. razred)</h3>
+        <p>Potpuni pregled svih ishoda, struktura priprema i primjeri integracije AI-a.</p>
+        <a class="button" href="tema1.html">Otvori prezentaciju</a>
+    </div>
+
+    <div class="topic-box">
+        <h3>🔹 TEMA 2 – AI u nastavi Informatike</h3>
+        <p>Kako AI mijenja način učenja, crtanja, kodiranja i obrade podataka?</p>
+        <a class="button" href="tema2.html">Otvori prezentaciju</a>
+    </div>
+
+    <div class="topic-box">
+        <h3>🔹 TEMA 3 – Etika AI i digitalna sigurnost učenika</h3>
+        <p>Sigurna uporaba AI alata, rizici, privatnost i odgovorno ponašanje.</p>
+        <a class="button" href="tema3.html">Otvori prezentaciju</a>
+    </div>
+
+    <div class="topic-box">
+        <h3>🔹 TEMA 4 – AI alati za nastavnike</h3>
+        <p>Koje alate nastavnik može koristiti i kako ih integrisati u čas.</p>
+        <a class="button" href="tema4.html">Otvori prezentaciju</a>
+    </div>
+</div>
+
+<div class="section">
+    <h2>🚀 Dodatne funkcije uskoro</h2>
+    <ul>
+        <li>Panel za nastavnika (statistika svakog učenika)</li>
+        <li>Automatsko kreiranje PDF priprema</li>
+        <li>AI generisanje pitanja po ishodima</li>
+        <li>QR kod pristup kvizovima</li>
+    </ul>
+</div>
+
+</body>
+</html>

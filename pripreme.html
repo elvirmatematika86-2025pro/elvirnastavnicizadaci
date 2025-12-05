@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Generator Priprema – Informatika</title>
+
+<style>
+body { font-family:Segoe UI, sans-serif; background:#f4f6f9; margin:0; }
+header { background:#6c5ce7; color:white; text-align:center; padding:30px; }
+main { width:90%; max-width:900px; margin:auto; }
+.blok { background:white; padding:20px; margin:25px 0; border-radius:12px; 
+        box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+select, textarea, button { width:100%; padding:10px; margin-top:10px; border-radius:8px; }
+button { background:#0984e3; color:white; font-weight:bold; border:none; }
+button:hover { background:#065fa8; cursor:pointer; }
+#latex { height:600px; }
+footer{ text-align:center; padding:20px; color:#555; }
+.download { background:#00b894 !important; margin-top:15px; }
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>📘 AI Generator Priprema – Informatika</h1>
+<p>Automatska izrada priprema za 5. i 6. razred | MR SCI ELVIR ČAJIĆ</p>
+</header>
+
+<main>
+
+<section class="blok">
+    <h2>Odaberi razred i broj časa</h2>
+
+    <label>Razred:</label>
+    <select id="razred">
+        <option value="5">5. razred</option>
+        <option value="6">6. razred</option>
+    </select>
+
+    <label>Broj časa:</label>
+    <select id="cas">
+        <option value="1">Čas 1</option>
+        <option value="2">Čas 2</option>
+        <option value="3">Čas 3</option>
+        <option value="4">Čas 4</option>
+        <option value="5">Čas 5</option>
+    </select>
+
+    <button onclick="generisi()">GENERISI PRIPREMU</button>
+    <button class="download" onclick="preuzmi()">PREUZMI .TEX FAJL</button>
+</section>
+
+<section class="blok">
+    <h2>LaTeX priprema</h2>
+    <textarea id="latex" placeholder="Ovdje će se pojaviti priprema..."></textarea>
+</section>
+
+</main>
+
+<footer>
+© 2025 • AI Asistent za Pripreme • MR SCI ELVIR ČAJIĆ
+</footer>
+
+
+<script>
+// ---------------------------
+// BAZA PODATAKA
+// ---------------------------
+
+const baza = {
+"5": {
+1:{ ishod:"A.5.1. Objašnjava način i prednost korištenja IKT uređaja...",
+     razrada:"Definiše informatiku i računar; razlikuje podatak–informacija–znanje...",
+     sadrzaj:"Informatika, podaci, vrste podataka, IKT uređaji",
+     preporuke:"Interaktivna diskusija, primjeri, video, klasifikacija podataka." },
+2:{ ishod:"A.5.2. Koristi komponente računarskog sistema...",
+     razrada:"Imenuje dijelove računara; ergonomija; kucanje.",
+     sadrzaj:"Monitor, miš, tastatura, ergonomija, položaj tijela.",
+     preporuke:"Praktičan rad; pravilno sjedenje; typingstudy.com." },
+3:{ ishod:"A.5.3. Organizuje podatke na računaru...",
+     razrada:"Kreira mape; raspoređuje fajlove; desktop personalizacija.",
+     sadrzaj:"Radna površina, folderi, ekstenzije.",
+     preporuke:"Vježba organizacije foldera; razvrstavanje fajlova." },
+4:{ ishod:"A.5.4. Primjenjuje program za crtanje...",
+     razrada:"Koristi boje, linije, oblike; crta jednostavne slike.",
+     sadrzaj:"Paint, oblici, boje, linije.",
+     preporuke:"Crtanje zadatih likova; kreativne aktivnosti." },
+5:{ ishod:"A.5.5. Upotrebljava program za pisanje...",
+     razrada:"Piše tekst; formatira; koristi tastaturu.",
+     sadrzaj:"Notepad, pisanje teksta, formatiranje.",
+     preporuke:"Pisanje rečenica; tastaturne vježbe." }
+},
+
+"6": {
+1:{ ishod:"A.6.1. Klasificira memoriju u računaru...",
+     razrada:"Razlikuje RAM/ROM; bit–bajt; kapacitet memorije.",
+     sadrzaj:"Bit, bajt, KB, MB; vrste memorije.",
+     preporuke:"Pretvaranje jedinica; primjeri veličina fajlova." },
+2:{ ishod:"A.6.2. Opisuje hardver i softver...",
+     razrada:"Navodi komponente; CPU; ulazni/izlazni uređaji.",
+     sadrzaj:"Hardver, softver, matična ploča, CPU.",
+     preporuke:"Simulacija sastavljanja računara; klasifikacija uređaja." },
+3:{ ishod:"A.6.3. Organizacija podataka...",
+     razrada:"Ekstenzije; organizacija foldera; putanja.",
+     sadrzaj:"Folderi, tipovi datoteka.",
+     preporuke:"Zadatak izrade stabla foldera; analiza putanje." },
+4:{ ishod:"A.6.4. Mreže i povezivanje...",
+     razrada:"Žičano/bežično; LAN/WAN; mrežni uređaji.",
+     sadrzaj:"Router, switch, Wi-Fi, LAN/WAN.",
+     preporuke:"Simulacija mreže u učionici; identifikacija uređaja." },
+5:{ ishod:"A.6.5. Kreira tekstualni dokument...",
+     razrada:"Kreira dokument; uređuje; formatira; čuva.",
+     sadrzaj:"Word/Writer; obrada teksta.",
+     preporuke:"Praktičan rad, oblikovanje teksta, čuvanje dokumenta." }
+}
+};
+
+
+// ---------------------------
+// GENERATOR LA TE X PRIPREME
+// ---------------------------
+
+function generisi() {
+    let r = document.getElementById("razred").value;
+    let c = document.getElementById("cas").value;
+    let d = baza[r][c];
+
+let tex = `
+\\documentclass[12pt,a4paper]{article}
+
+\\usepackage[utf8]{inputenc}
+\\usepackage[bosnian]{babel}
+\\usepackage{array}
+\\usepackage{graphicx}
+\\usepackage{titlesec}
+\\usepackage{geometry}
+\\usepackage{multicol}
+\\usepackage{enumitem}
+\\usepackage{longtable}
+\\usepackage{xcolor}
+\\usepackage{hyperref}
+
+\\geometry{margin=2.2cm}
+
+\\titleformat{\\section}{\\large\\bfseries\\color{blue}}{}{0em}{}
+
+\\begin{document}
+
+\\begin{center}
+{\\Large \\textbf{Priprema časa – Informatika}}\\\\[6pt]
+{\\large Autor: MR SCI ELVIR ČAJIĆ}\\\\
+\\rule{0.9\\textwidth}{0.3pt}
+\\end{center}
+
+\\section*{Opći podaci}
+\\begin{longtable}{|p{4cm}|p{10cm}|}
+\\hline
+\\textbf{Razred:} & ${r}. razred \\\\ \\hline
+\\textbf{Nastavna jedinica:} & ${d.ishod} \\\\ \\hline
+\\textbf{Datum:} & \\\\ \\hline
+\\textbf{Trajanje:} & 45 min \\\\ \\hline
+\\textbf{Obrazovno područje:} & A/B/C \\\\ \\hline
+\\end{longtable}
+
+\\section*{Ishodi učenja}
+Učenik nakon časa:
+\\begin{itemize}
+\\item \\textbf{Ishod:} ${d.ishod}
+\\end{itemize}
+
+\\section*{Razrada ishoda}
+${d.razrada}
+
+\\section*{Ključni sadržaji}
+${d.sadrzaj}
+
+\\section*{Preporuke za ostvarenje ishoda}
+${d.preporuke}
+
+\\section*{Tok časa}
+\\subsection*{Uvod (5 min)}
+Motivacija, razgovor, povezivanje sadržaja.
+
+\\subsection*{Glavni dio (30 min)}
+Praktične aktivnosti u skladu sa ishodom.
+
+\\subsection*{Završni dio (10 min)}
+Sumiranje sadržaja, povratna informacija, domaća zadaća.
+
+\\section*{Vrednovanje}
+Formativno praćenje, mini provjera.
+
+\\end{document}
+`;
+
+document.getElementById("latex").value = tex;
+}
+
+
+// ---------------------------
+// PREUZIMANJE .TEX FAJLA
+// ---------------------------
+
+function preuzmi() {
+    let tekst = document.getElementById("latex").value;
+    let blob = new Blob([tekst], {type:"text/plain"});
+    let link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "priprema.tex";
+    link.click();
+}
+</script>
+
+</body>
+</html>
